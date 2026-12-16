@@ -491,6 +491,19 @@ html[data-theme="light"] .topic-list span,html[data-theme="light"] .skill-tags s
   .hero-planet,.hero-planet::before,.orbit-point{animation:none}
 }
 
+.project-spotlight{display:grid;grid-template-columns:1.3fr .7fr;gap:clamp(28px,5vw,70px);margin-bottom:16px;padding:clamp(24px,4vw,48px);border:1px solid var(--accent2);background:var(--panel)}
+.spotlight-copy h3{margin:12px 0;font-size:clamp(30px,4vw,52px);line-height:1.05;letter-spacing:-.06em}
+.spotlight-copy>p:not(.eyebrow){max-width:620px;color:var(--muted);font-size:13px;line-height:1.8}
+.spotlight-copy>p.spotlight-lede{color:var(--soft);font-size:clamp(17px,2vw,22px);line-height:1.4}
+.spotlight-copy>p.spotlight-note{font-size:11px}
+.spotlight-details{align-self:center;border-top:1px solid var(--line)}
+.spotlight-details>.eyebrow{margin:18px 0}
+.spotlight-details>div{display:flex;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.spotlight-details .mono{color:var(--accent2);font-size:10px}
+.spotlight-details p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}
+.spotlight-details b{color:var(--soft)}
+@media(max-width:680px){.project-spotlight{grid-template-columns:1fr}}
+
 /* Project graph — a kumokg-style explorer: canvas, legend, provenance drawer */
 :root{--g-bg:#0b1020;--g-grid:rgba(164,184,225,.26);--g-edge:rgba(164,184,225,.5);--g-edge-hi:#7be0d0;--g-label-bg:rgba(9,13,25,.92);--g-label:#e6ecf8;--g-muted:#9ba8c2;--g-select:#7be0d0;--g-project:#5b9cf0;--g-focus:#3ec58a;--g-tool:#e0a83a}
 html[data-theme="light"]{--g-bg:#fbfcfe;--g-grid:rgba(43,65,99,.22);--g-edge:rgba(43,65,99,.42);--g-edge-hi:#2929f4;--g-label-bg:rgba(255,255,255,.95);--g-label:#24354c;--g-muted:#5e6d82;--g-select:#2929f4;--g-project:#2f6fd6;--g-focus:#1f9d6b;--g-tool:#b7791f}

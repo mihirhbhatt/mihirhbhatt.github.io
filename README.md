@@ -7,6 +7,7 @@ A responsive personal portfolio built with React and Vite. The repositories sect
 - Editorial portfolio design with a cinematic orbital hero illustration
 - Responsive navigation and layout
 - Automatic local-time theme: light from 7 AM to 7 PM, dark overnight
+- Agentic Risk Studio spotlight linking to the live calculator and source
 - Live public GitHub repository list
 - Interactive project graph (a kumokg-style explorer) that connects repositories through shared focus areas and languages, with force, radial and cluster layouts, search, and a provenance panel showing the exact quote behind every connection
 - Repository search and programming-language filter
@@ -64,9 +65,10 @@ This is a user-site repository, so `vite.config.js` uses `base: '/'`. If you ins
 
 - **Bio and skills:** Update the About section and `skills` array in `src/App.jsx` to keep the profile current.
 - **Featured projects:** Edit the `featuredAreas` array in `src/App.jsx`; the current cards link to public repositories on the `mihirhbhatt` GitHub profile.
+- **Project spotlight:** Update `spotlightProject` and `CALCULATOR_URL` in `src/App.jsx` to change the highlighted calculator and its links.
 - **Repository list:** `USERNAME` is `mihirhbhatt`. Public repositories are requested directly from GitHub; no access token is needed for this endpoint. GitHub can rate-limit unauthenticated requests, so the page includes an error state and a direct profile link.
 - **Ask Agent:** The chat widget answers common questions from the portfolio content using local rules in `src/App.jsx`; it does not send visitor questions to an AI service.
-- **Project graph:** `src/ProjectGraph.jsx` renders the explorer and `src/graphLayout.js` holds its physics. Connections are built in `src/graphData.js`: curated tags in `starProjects` / `featuredAreas` ground a link directly, and live repositories are matched by the aliases in `FOCUS_AREAS` against their GitHub name, description and topics. Every edge keeps the verbatim quote that justifies it, which the provenance panel highlights. Edit `FOCUS_AREAS` to change how repositories are grouped; a project tagged with a specific AI area (security or governance) is not also linked to the generic "AI" hub unless a curated tag says so.
+- **Project graph:** `src/ProjectGraph.jsx` renders the explorer and `src/graphLayout.js` holds its physics. Connections are built in `src/graphData.js`: curated tags in `graphStarProjects` / `featuredAreas` ground a link directly, and live repositories are matched by the aliases in `FOCUS_AREAS` against their GitHub name, description and topics. Every edge keeps the verbatim quote that justifies it, which the provenance panel highlights. Edit `FOCUS_AREAS` to change how repositories are grouped; a project tagged with a specific AI area (security or governance) is not also linked to the generic "AI" hub unless a curated tag says so.
 - **Contact:** The portfolio links to the `mihirhbhatt` GitHub profile. Update the contact section if you add a public email or another preferred contact method.
 - **Résumé:** If you add a résumé, place the PDF in `public/` and add a link to `/resume.pdf`. Only publish details you are comfortable making public.
 

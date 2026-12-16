@@ -3,6 +3,7 @@ import ProjectGraph from './ProjectGraph.jsx'
 
 const USERNAME = 'mihirhbhatt'
 const LINKEDIN_URL = 'https://www.linkedin.com/in/mihirhbhatt/'
+const CALCULATOR_URL = 'https://aviss-calculator.vercel.app/'
 const IS_MAC = typeof navigator !== 'undefined' && /mac|iphone|ipad/i.test(navigator.userAgent)
 const MOD_LABEL = IS_MAC ? 'Cmd' : 'Ctrl'
 const CV_URL = `${import.meta.env.BASE_URL}Mihir_Bhatt_CV.docx`
@@ -59,11 +60,26 @@ const starProjects = [
   { title: 'LLM Jailbreak Lab', tag: 'AI SECURITY · RED TEAMING', repo: 'llm_jailbreak_lab', description: 'A lab for studying LLM jailbreak techniques and testing model defenses.', tech: ['Python', 'LLM security', 'Red teaming'] },
 ]
 
+const spotlightProject = {
+  title: 'Agentic Risk Studio',
+  tag: 'AI SECURITY · AI RISK',
+  repo: 'aviss-calculator',
+  description: 'A browser-based calculator for exploring vulnerabilities in agentic AI systems.',
+  tech: ['AI security', 'AI risk'],
+}
+const graphStarProjects = [spotlightProject, ...starProjects]
+
 const agentSuggestions = ['What does Mihir work on?', 'What about AI governance?', 'How can I get in touch?']
 
 function getAgentResponse(question) {
   const query = question.toLowerCase()
 
+  if (/\b(aivss|aviss|agentic risk|risk calculator)\b/.test(query)) {
+    return {
+      text: 'Agentic Risk Studio is a browser-based calculator for exploring vulnerabilities in agentic AI systems. Its results are assessment guidance, not certification.',
+      link: { label: 'Open the calculator', href: CALCULATOR_URL },
+    }
+  }
   if (/\b(ai security|rag|ai artifact|llm security)\b/.test(query)) {
     return {
       text: 'Mihir is exploring AI security through local-first scanning of AI artifacts and RAG content. His Verifii project supports developer and CI workflows while keeping file contents on the machine running the scan.',
@@ -524,11 +540,30 @@ function App() {
 
       <section className="section-wrap section-block" id="work">
         <SectionHeading eyebrow="SELECTED WORK" title="Turning governance into practice." note="Public projects exploring AI governance, security, compliance, and the engineering behind them." />
+        <article className="project-spotlight">
+          <div className="spotlight-copy">
+            <p className="eyebrow">PROJECT SPOTLIGHT · AI RISK</p>
+            <h3>{spotlightProject.title}</h3>
+            <p className="spotlight-lede">Assess vulnerabilities in agentic AI systems.</p>
+            <p>{spotlightProject.description} Explore risk factors using two scoring models and export assessment reports, with calculations performed in your browser.</p>
+            <p className="spotlight-note">Results are assessment guidance, not certification. The models are not implementations of the current OWASP AIVSS release candidate.</p>
+            <div className="hero-actions">
+              <a className="button button-primary" href={CALCULATOR_URL} target="_blank" rel="noreferrer">Open calculator <Icon name="arrow" /></a>
+              <a className="button button-quiet" href={`https://github.com/${USERNAME}/${spotlightProject.repo}`} target="_blank" rel="noreferrer"><Icon name="github" /> View source <Icon name="arrow" /></a>
+            </div>
+          </div>
+          <div className="spotlight-details">
+            <p className="eyebrow">EXPLORE THE ASSESSMENT</p>
+            <div><span className="mono">01</span><p><b>Explore risk factors</b><br />Consider agentic and industry-specific inputs.</p></div>
+            <div><span className="mono">02</span><p><b>Compare scoring models</b><br />Switch between two assessment workflows.</p></div>
+            <div><span className="mono">03</span><p><b>Export your results</b><br />Generate JSON, CSV, or a printable report.</p></div>
+          </div>
+        </article>
         <div className="star-grid">{starProjects.map(item => <article className="featured-card star-card" key={item.repo}><div className="featured-top"><span className="star-badge"><Icon name="star" /> Star project</span><span className="featured-symbol"><Icon name="shield" /></span></div><p className="eyebrow">{item.tag}</p><h3>{item.title}</h3><p className="featured-description">{item.description}</p><div className="topic-list">{item.tech.map(tech => <span key={tech}>{tech}</span>)}</div><a className="text-link" href={`https://github.com/${USERNAME}/${item.repo}`} target="_blank" rel="noreferrer">Explore on GitHub <Icon name="arrow" /></a></article>)}</div>
         <div className="featured-grid">{featuredAreas.map(item => <article className="featured-card" key={item.number}><div className="featured-top"><span className="mono">{item.number} / 03</span><span className="featured-symbol"><Icon name={item.number === '01' ? 'shield' : item.number === '02' ? 'terminal' : 'cloud'} /></span></div><p className="eyebrow">{item.tag}</p><h3>{item.title}</h3><p className="featured-description">{item.description}</p><div className="topic-list">{item.tech.map(tech => <span key={tech}>{tech}</span>)}</div><a className="text-link" href={item.href} target="_blank" rel="noreferrer">{item.cta} <Icon name="arrow" /></a></article>)}</div>
       </section>
 
-      <ProjectGraph starProjects={starProjects} featuredAreas={featuredAreas} skills={skills} repos={repos} loading={loading} error={error} />
+      <ProjectGraph starProjects={graphStarProjects} featuredAreas={featuredAreas} skills={skills} repos={repos} loading={loading} error={error} />
 
       <section className="repo-section" id="repositories">
         <div className="section-wrap section-block">
