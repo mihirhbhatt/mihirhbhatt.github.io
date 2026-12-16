@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import ProjectGraph from './ProjectGraph.jsx'
 
 const USERNAME = 'mihirhbhatt'
 const LINKEDIN_URL = 'https://www.linkedin.com/in/mihirhbhatt/'
@@ -245,6 +246,7 @@ function CommandPalette({ open, onClose, repos }) {
       { id: 'home', label: 'Go to Home', hint: 'goto home', run: go('#home') },
       { id: 'about', label: 'Go to About', hint: 'goto about', run: go('#about') },
       { id: 'work', label: 'Go to Selected work', hint: 'goto work', run: go('#work') },
+      { id: 'graph', label: 'Go to Project graph', hint: 'goto graph', run: go('#graph') },
       { id: 'repos', label: 'Go to Repositories', hint: 'goto repos', run: go('#repositories') },
       { id: 'skills', label: 'Go to Expertise', hint: 'goto skills', run: go('#skills') },
       { id: 'contact', label: 'Go to Contact', hint: 'goto contact', run: go('#contact') },
@@ -456,6 +458,7 @@ function App() {
       <nav className={mobileOpen ? 'nav-links open' : 'nav-links'} aria-label="Main navigation">
         <a href="#about" onClick={closeMenu}>About</a>
         <a href="#work" onClick={closeMenu}>Selected work</a>
+        <a href="#graph" onClick={closeMenu}>Graph</a>
         <a href="#repositories" onClick={closeMenu}>Repositories</a>
         <a href="#skills" onClick={closeMenu}>Expertise</a>
         <a className="nav-contact" href="#contact" onClick={closeMenu}>Let's connect <Icon name="arrow" /></a>
@@ -524,6 +527,8 @@ function App() {
         <div className="star-grid">{starProjects.map(item => <article className="featured-card star-card" key={item.repo}><div className="featured-top"><span className="star-badge"><Icon name="star" /> Star project</span><span className="featured-symbol"><Icon name="shield" /></span></div><p className="eyebrow">{item.tag}</p><h3>{item.title}</h3><p className="featured-description">{item.description}</p><div className="topic-list">{item.tech.map(tech => <span key={tech}>{tech}</span>)}</div><a className="text-link" href={`https://github.com/${USERNAME}/${item.repo}`} target="_blank" rel="noreferrer">Explore on GitHub <Icon name="arrow" /></a></article>)}</div>
         <div className="featured-grid">{featuredAreas.map(item => <article className="featured-card" key={item.number}><div className="featured-top"><span className="mono">{item.number} / 03</span><span className="featured-symbol"><Icon name={item.number === '01' ? 'shield' : item.number === '02' ? 'terminal' : 'cloud'} /></span></div><p className="eyebrow">{item.tag}</p><h3>{item.title}</h3><p className="featured-description">{item.description}</p><div className="topic-list">{item.tech.map(tech => <span key={tech}>{tech}</span>)}</div><a className="text-link" href={item.href} target="_blank" rel="noreferrer">{item.cta} <Icon name="arrow" /></a></article>)}</div>
       </section>
+
+      <ProjectGraph starProjects={starProjects} featuredAreas={featuredAreas} skills={skills} repos={repos} loading={loading} error={error} />
 
       <section className="repo-section" id="repositories">
         <div className="section-wrap section-block">

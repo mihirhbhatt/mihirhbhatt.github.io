@@ -8,6 +8,7 @@ A responsive personal portfolio built with React and Vite. The repositories sect
 - Responsive navigation and layout
 - Automatic local-time theme: light from 7 AM to 7 PM, dark overnight
 - Live public GitHub repository list
+- Interactive project graph (a kumokg-style explorer) that connects repositories through shared focus areas and languages, with force, radial and cluster layouts, search, and a provenance panel showing the exact quote behind every connection
 - Repository search and programming-language filter
 - Loading, error, and empty states
 - "Ask Agent" portfolio assistant with suggested questions and no external AI service
@@ -65,6 +66,7 @@ This is a user-site repository, so `vite.config.js` uses `base: '/'`. If you ins
 - **Featured projects:** Edit the `featuredAreas` array in `src/App.jsx`; the current cards link to public repositories on the `mihirhbhatt` GitHub profile.
 - **Repository list:** `USERNAME` is `mihirhbhatt`. Public repositories are requested directly from GitHub; no access token is needed for this endpoint. GitHub can rate-limit unauthenticated requests, so the page includes an error state and a direct profile link.
 - **Ask Agent:** The chat widget answers common questions from the portfolio content using local rules in `src/App.jsx`; it does not send visitor questions to an AI service.
+- **Project graph:** `src/ProjectGraph.jsx` renders the explorer and `src/graphLayout.js` holds its physics. Connections are built in `src/graphData.js`: curated tags in `starProjects` / `featuredAreas` ground a link directly, and live repositories are matched by the aliases in `FOCUS_AREAS` against their GitHub name, description and topics. Every edge keeps the verbatim quote that justifies it, which the provenance panel highlights. Edit `FOCUS_AREAS` to change how repositories are grouped; a project tagged with a specific AI area (security or governance) is not also linked to the generic "AI" hub unless a curated tag says so.
 - **Contact:** The portfolio links to the `mihirhbhatt` GitHub profile. Update the contact section if you add a public email or another preferred contact method.
 - **Résumé:** If you add a résumé, place the PDF in `public/` and add a link to `/resume.pdf`. Only publish details you are comfortable making public.
 
@@ -76,6 +78,9 @@ mihirbhatt-portfolio/
 ├── public/
 ├── src/
 │   ├── App.jsx
+│   ├── ProjectGraph.jsx   # project graph explorer (canvas + provenance drawer)
+│   ├── graphData.js       # builds nodes/edges and grounds every edge in a quote
+│   ├── graphLayout.js     # force simulation + radial/cluster layouts
 │   ├── main.jsx
 │   └── styles.css
 ├── .gitignore
