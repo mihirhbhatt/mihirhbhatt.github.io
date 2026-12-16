@@ -14,12 +14,12 @@ function getLocalTimeTheme(date = new Date()) {
 }
 
 const skills = [
+  { group: 'AI Governance', items: ['AI risk', 'Governance & compliance', 'Responsible AI'] },
+  { group: 'AI Security', items: ['AI artifact scanning', 'RAG content security', 'Local-first scanning'] },
   { group: 'GRC', items: ['Governance, risk & compliance', 'PCI DSS', 'Compliance workflows'] },
   { group: 'DevSecOps', items: ['CI/CD security', 'GitHub Actions', 'Jenkins', 'GitLab CI/CD'] },
   { group: 'Infrastructure as Code', items: ['Terraform', 'Ansible', 'Python', 'PowerShell'] },
   { group: 'AI', items: ['AI and DevOps', 'AI-assisted workflows', 'RAG systems'] },
-  { group: 'AI Governance', items: ['AI risk', 'Governance & compliance', 'Responsible AI'] },
-  { group: 'AI Security', items: ['AI artifact scanning', 'RAG content security', 'Local-first scanning'] },
 ]
 
 const featuredAreas = [
@@ -53,13 +53,13 @@ const featuredAreas = [
 ]
 
 const starProjects = [
-  { title: 'GRC Engineering Lab', tag: 'GRC · ENGINEERING', repo: 'GRC-ENG-LAB', description: 'A hands-on lab for GRC engineering: making governance, risk, and compliance work repeatable and automated.', tech: ['TypeScript', 'GRC', 'Automation'] },
   { title: 'AI Governance', tag: 'AI GOVERNANCE', repo: 'AiGovernance', description: 'Practical approaches to AI governance, risk, and responsible AI.', tech: ['Python', 'AI governance', 'AI risk'] },
+  { title: 'GRC Engineering Lab', tag: 'GRC · ENGINEERING', repo: 'GRC-ENG-LAB', description: 'A hands-on lab for GRC engineering: making governance, risk, and compliance work repeatable and automated.', tech: ['TypeScript', 'GRC', 'Automation'] },
   { title: 'AI Security Projects', tag: 'AI SECURITY', repo: 'Ai-Security-Projects', description: 'A collection of projects exploring how to secure AI systems and workflows.', tech: ['Python', 'AI security'] },
   { title: 'LLM Jailbreak Lab', tag: 'AI SECURITY · RED TEAMING', repo: 'llm_jailbreak_lab', description: 'A lab for studying LLM jailbreak techniques and testing model defenses.', tech: ['Python', 'LLM security', 'Red teaming'] },
 ]
 
-const agentSuggestions = ['What does Mihir work on?', 'Show me featured projects', 'How can I get in touch?']
+const agentSuggestions = ['What does Mihir work on?', 'What about AI governance?', 'How can I get in touch?']
 
 function getAgentResponse(question) {
   const query = question.toLowerCase()
@@ -73,7 +73,7 @@ function getAgentResponse(question) {
   if (/\b(ai governance|responsible ai|ai risk)\b/.test(query)) {
     return {
       text: 'Mihir is interested in AI governance, including how AI risk, governance, and compliance can be approached through practical engineering workflows.',
-      link: { label: 'Explore AI and DevOps', href: `https://github.com/${USERNAME}/aianddevops` },
+      link: { label: 'Explore AI Governance', href: `https://github.com/${USERNAME}/AiGovernance` },
     }
   }
   if (/\b(infrastructure as code|iac|terraform|ansible)\b/.test(query)) {
@@ -475,22 +475,22 @@ function App() {
           <div className="orbit orbit-a" /><div className="orbit orbit-b" />
           <div className="hero-planet"><span /></div>
           <div className="orbit-point" />
-          <div className="visual-caption"><span className="status-dot" /> CLOUD SYSTEMS / AUTOMATION</div>
+          <div className="visual-caption"><span className="status-dot" /> AI GOVERNANCE / SECURITY</div>
         </div>
         <div className="hero-title">
           <h1>Mihir<br /><span>Bhatt</span></h1>
         </div>
         <div className="hero-copy">
-          <div className="availability"><span className="status-dot" /> AUTOMATION & CLOUD ENGINEER · DEVSECOPS · AI SECURITY & GRC</div>
-          <p className="hero-lede">Building practical, repeatable workflows across cloud, DevOps, security, and compliance.</p>
+          <div className="availability"><span className="status-dot" /> AI GOVERNANCE · RISK · SECURITY · ENGINEERING</div>
+          <p className="hero-lede">Exploring AI governance, risk, and security through practical controls and repeatable engineering workflows.</p>
           <div className="hero-actions">
-            <a className="button button-primary" href="#repositories">Explore my work <Icon name="arrow" /></a>
-            <a className="button button-quiet" href={`https://github.com/${USERNAME}`} target="_blank" rel="noreferrer"><Icon name="github" /> GitHub profile</a>
+            <a className="button button-primary" href="#work">Explore my work <Icon name="arrow" /></a>
+            <a className="button button-quiet" href={LINKEDIN_URL} target="_blank" rel="noreferrer">Connect on LinkedIn <Icon name="arrow" /></a>
           </div>
           <div className="hero-footnote">
             <span className="mono">FOCUS / 06</span>
             <span className="focus-tags">
-              {['GRC', 'DevSecOps', 'IaC', 'AI', 'AI Governance', 'AI Security'].map(tag => <span key={tag}>{tag}</span>)}
+              {['AI Governance', 'AI Risk', 'AI Security', 'GRC', 'DevSecOps', 'IaC'].map(tag => <span key={tag}>{tag}</span>)}
             </span>
           </div>
         </div>
@@ -498,32 +498,32 @@ function App() {
       </section>
 
       <section className="intro-strip">
-        <div className="section-wrap strip-inner"><span className="eyebrow">MY APPROACH</span><p>Less manual toil. More <span>reliable automation.</span> Security that fits the way teams build and operate.</p><span className="strip-index mono">[ 001 — 004 ]</span></div>
+        <div className="section-wrap strip-inner"><span className="eyebrow">MY APPROACH</span><p>Connect responsible AI principles with <span>practical engineering.</span> Make risks, controls, and decisions easier to understand.</p><span className="strip-index mono">[ 001 — 004 ]</span></div>
       </section>
 
       <section className="section-wrap section-block" id="about">
-        <SectionHeading eyebrow="ABOUT ME" title="Security and automation for the systems we build." note="Based in Toronto, exploring GRC, DevSecOps, Infrastructure as Code, AI, AI governance, and AI security." />
+        <SectionHeading eyebrow="ABOUT ME" title="Bringing governance closer to the way we build." note="Based in Toronto, exploring AI governance, risk, security, and the engineering practices that connect them." />
         <div className="about-grid">
           <div className="about-main">
-            <p className="about-statement">I’m interested in making security and compliance <span>practical parts of engineering—not afterthoughts.</span></p>
+            <p className="about-statement">I’m interested in making AI governance and security <span>practical parts of engineering—not afterthoughts.</span></p>
             <p className="body-copy">In AI security, I’m exploring how to identify risks in AI artifacts and retrieval-augmented generation (RAG) content. My Verifii project takes a local-first approach, with a shared scanner for developer and CI workflows.</p>
             <p className="body-copy">My broader interests include governance, risk, and compliance (GRC), infrastructure as code (IaC), and DevSecOps—bringing security and governance closer to how cloud systems and software are built. I’m also exploring AI governance: how AI risks and requirements can be addressed with clear, practical processes.</p>
             <a className="text-link" href="#work">Explore selected projects <Icon name="arrow" /></a>
           </div>
           <div className="about-aside">
             <div className="aside-number">01 <span>/ AREAS OF FOCUS</span></div>
+            <div className="principle"><b>AI governance & risk</b><p>Exploring responsible AI, governance processes, and ways to understand and address AI risks.</p></div>
             <div className="principle"><b>AI security</b><p>Local-first scanning for AI artifacts and RAG content, designed to fit developer and CI workflows.</p></div>
-            <div className="principle"><b>GRC</b><p>Making security requirements easier to reason about, with hands-on exploration of PCI DSS and post-quantum readiness.</p></div>
+            <div className="principle"><b>GRC engineering</b><p>Making governance and security requirements easier to reason about through hands-on projects and automation.</p></div>
             <div className="principle"><b>DevSecOps</b><p>Bringing security and compliance checks closer to CI/CD and repeatable engineering workflows.</p></div>
             <div className="principle"><b>Infrastructure as Code</b><p>Using code and automation to make infrastructure changes more consistent and reviewable.</p></div>
             <div className="principle"><b>AI</b><p>Exploring practical ways to apply AI across engineering and DevOps workflows.</p></div>
-            <div className="principle"><b>AI Governance</b><p>Thinking through AI risk, governance, and compliance as part of responsible AI adoption.</p></div>
           </div>
         </div>
       </section>
 
       <section className="section-wrap section-block" id="work">
-        <SectionHeading eyebrow="SELECTED PROJECTS" title="A few things from my GitHub." note="A selection of public projects across DevOps, compliance, and AI security." />
+        <SectionHeading eyebrow="SELECTED WORK" title="Turning governance into practice." note="Public projects exploring AI governance, security, compliance, and the engineering behind them." />
         <div className="star-grid">{starProjects.map(item => <article className="featured-card star-card" key={item.repo}><div className="featured-top"><span className="star-badge"><Icon name="star" /> Star project</span><span className="featured-symbol"><Icon name="shield" /></span></div><p className="eyebrow">{item.tag}</p><h3>{item.title}</h3><p className="featured-description">{item.description}</p><div className="topic-list">{item.tech.map(tech => <span key={tech}>{tech}</span>)}</div><a className="text-link" href={`https://github.com/${USERNAME}/${item.repo}`} target="_blank" rel="noreferrer">Explore on GitHub <Icon name="arrow" /></a></article>)}</div>
         <div className="featured-grid">{featuredAreas.map(item => <article className="featured-card" key={item.number}><div className="featured-top"><span className="mono">{item.number} / 03</span><span className="featured-symbol"><Icon name={item.number === '01' ? 'shield' : item.number === '02' ? 'terminal' : 'cloud'} /></span></div><p className="eyebrow">{item.tag}</p><h3>{item.title}</h3><p className="featured-description">{item.description}</p><div className="topic-list">{item.tech.map(tech => <span key={tech}>{tech}</span>)}</div><a className="text-link" href={item.href} target="_blank" rel="noreferrer">{item.cta} <Icon name="arrow" /></a></article>)}</div>
       </section>
@@ -547,11 +547,11 @@ function App() {
       </section>
 
       <section className="section-wrap section-block" id="skills">
-        <SectionHeading eyebrow="AREAS OF INTEREST" title="Six connected focus areas." note="Areas I explore through hands-on projects and ongoing learning." />
+        <SectionHeading eyebrow="AREAS OF INTEREST" title="Governance, security, and engineering." note="Connected areas I explore through hands-on projects and ongoing learning." />
         <div className="skills-grid">{skills.map((skill, i) => <article className="skill-card" key={skill.group}><div className="skill-index mono">0{i + 1}</div><h3>{skill.group}</h3><div className="skill-tags">{skill.items.map(item => <span key={item}>{item}</span>)}</div></article>)}</div>
       </section>
 
-      <section className="contact-section" id="contact"><div className="section-wrap contact-inner"><p className="eyebrow">LET'S CONNECT</p><h2>Good ideas start<br /><span>with a conversation.</span></h2><p>Interested in automation, cloud, DevSecOps, or building something together? Connect with me on LinkedIn or GitHub, or explore my projects here.</p><div className="hero-actions"><a className="button button-primary" href={LINKEDIN_URL} target="_blank" rel="noreferrer">Connect on LinkedIn <Icon name="arrow" /></a><a className="button button-quiet" href={`https://github.com/${USERNAME}`} target="_blank" rel="noreferrer"><Icon name="github" /> GitHub <Icon name="arrow" /></a><a className="button button-quiet" href="#work">Explore projects <Icon name="arrow" /></a></div></div></section>
+      <section className="contact-section" id="contact"><div className="section-wrap contact-inner"><p className="eyebrow">LET'S CONNECT</p><h2>Good ideas start<br /><span>with a conversation.</span></h2><p>Interested in AI governance, risk, security, or building practical solutions together? Connect with me on LinkedIn or GitHub, or explore my projects here.</p><div className="hero-actions"><a className="button button-primary" href={LINKEDIN_URL} target="_blank" rel="noreferrer">Connect on LinkedIn <Icon name="arrow" /></a><a className="button button-quiet" href={`https://github.com/${USERNAME}`} target="_blank" rel="noreferrer"><Icon name="github" /> GitHub <Icon name="arrow" /></a><a className="button button-quiet" href="#work">Explore projects <Icon name="arrow" /></a></div></div></section>
     </main>
 
     <footer className="site-footer"><div className="section-wrap footer-inner"><a className="brand" href="#home"><span className="brand-mark">MB</span><span>mihir<span className="brand-dot">.</span></span></a><span className="footer-copy">A personal portfolio built with curiosity and care.</span><div className="footer-links"><a href={`https://github.com/${USERNAME}`} target="_blank" rel="noreferrer">GitHub <Icon name="arrow" /></a><a href="#home">Back to top ↑</a></div></div><div className="section-wrap footer-bottom"><span>© {new Date().getFullYear()} Mihir Bhatt · Toronto, Canada</span><span className="mono">BUILT WITH REACT + VITE</span></div></footer>
