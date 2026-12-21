@@ -67,13 +67,26 @@ const spotlightProject = {
   description: 'A browser-based calculator for exploring vulnerabilities in agentic AI systems.',
   tech: ['AI security', 'AI risk'],
 }
-const graphStarProjects = [spotlightProject, ...starProjects]
+const veilProject = {
+  title: 'Veil',
+  tag: 'AI SECURITY · PRIVACY',
+  repo: 'veil',
+  description: 'A local-first AI workspace prototype that detects and protects sensitive information before model calls.',
+  tech: ['Python', 'AI security', 'Privacy'],
+}
+const graphStarProjects = [veilProject, spotlightProject, ...starProjects]
 
 const agentSuggestions = ['What does Mihir work on?', 'What about AI governance?', 'How can I get in touch?']
 
 function getAgentResponse(question) {
   const query = question.toLowerCase()
 
+  if (/\bveil\b/.test(query)) {
+    return {
+      text: 'Veil is a local-first AI workspace prototype that detects and protects sensitive information before model calls, with a CLI and local agent skills. Detection is heuristic and can miss data.',
+      link: { label: 'Explore Veil', href: `https://github.com/${USERNAME}/${veilProject.repo}` },
+    }
+  }
   if (/\b(aivss|aviss|agentic risk|risk calculator)\b/.test(query)) {
     return {
       text: 'Agentic Risk Studio is a browser-based calculator for exploring vulnerabilities in agentic AI systems. Its results are assessment guidance, not certification.',
@@ -118,7 +131,7 @@ function getAgentResponse(question) {
   }
   if (/\b(projects?|work(?:s|ing)?|repos?|github|verifii|pqc|aianddevops)\b/.test(query)) {
     return {
-      text: 'Featured projects include AI and DevOps (practical AI-in-engineering ideas), the PQC + PCI-DSS Compliance Lab, and Verifii (a local-first AI artifact and RAG security scanner).',
+      text: 'Featured projects include Veil (a local-first AI privacy workspace), Agentic Risk Studio, AI and DevOps, the PQC + PCI-DSS Compliance Lab, and Verifii.',
       link: { label: 'Browse all projects', href: '#work' },
     }
   }
@@ -540,6 +553,24 @@ function App() {
 
       <section className="section-wrap section-block" id="work">
         <SectionHeading eyebrow="SELECTED WORK" title="Turning governance into practice." note="Public projects exploring AI governance, security, compliance, and the engineering behind them." />
+        <article className="project-spotlight">
+          <div className="spotlight-copy">
+            <p className="eyebrow">PROJECT SPOTLIGHT · AI PRIVACY</p>
+            <h3>{veilProject.title}</h3>
+            <p className="spotlight-lede">Protect sensitive information in AI workflows.</p>
+            <p>{veilProject.description} Explore privacy tools through a local chat interface, command line, and agent-ready skills.</p>
+            <p className="spotlight-note">Veil is a prototype. Detection is heuristic and can miss sensitive data; review content before sending it to a model.</p>
+            <div className="hero-actions">
+              <a className="button button-primary" href={`https://github.com/${USERNAME}/${veilProject.repo}`} target="_blank" rel="noreferrer"><Icon name="github" /> Explore Veil <Icon name="arrow" /></a>
+            </div>
+          </div>
+          <div className="spotlight-details">
+            <p className="eyebrow">EXPLORE VEIL</p>
+            <div><span className="mono">01</span><p><b>Inspect and protect</b><br />Detect and mask or tokenize sensitive values.</p></div>
+            <div><span className="mono">02</span><p><b>Work locally</b><br />Use a local chat workspace, CLI, or agent skills.</p></div>
+            <div><span className="mono">03</span><p><b>Restore with authorization</b><br />Restore tokenized values through a separate local operation.</p></div>
+          </div>
+        </article>
         <article className="project-spotlight">
           <div className="spotlight-copy">
             <p className="eyebrow">PROJECT SPOTLIGHT · AI RISK</p>
