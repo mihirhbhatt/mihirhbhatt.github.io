@@ -74,13 +74,27 @@ const veilProject = {
   description: 'A local-first AI workspace prototype that detects and protects sensitive information before model calls.',
   tech: ['Python', 'AI security', 'Privacy'],
 }
-const graphStarProjects = [veilProject, spotlightProject, ...starProjects]
+const grcSkillsProject = {
+  title: 'GRC Skills Suite',
+  tag: 'GRC · AI GOVERNANCE',
+  repo: 'grcskillssuite',
+  description: 'A catalogue of agent skills that brings guidance for security, risk, privacy, and responsible AI into practical governance workflows.',
+  tech: ['GRC', 'AI governance', 'Responsible AI'],
+}
+const GRC_SKILLS_URL = 'https://mihirhbhatt.github.io/grcskillssuite/'
+const graphStarProjects = [grcSkillsProject, veilProject, spotlightProject, ...starProjects]
 
 const agentSuggestions = ['What does Mihir work on?', 'What about AI governance?', 'How can I get in touch?']
 
 function getAgentResponse(question) {
   const query = question.toLowerCase()
 
+  if (/\bgrc\s*skills?\s*suite\b/.test(query)) {
+    return {
+      text: 'GRC Skills Suite is a catalogue of agent skills for security, risk, privacy, and responsible AI. Its guidance supports governance work but does not establish compliance or replace an audit.',
+      link: { label: 'Explore GRC Skills Suite', href: GRC_SKILLS_URL },
+    }
+  }
   if (/\bveil\b/.test(query)) {
     return {
       text: 'Veil is a local-first AI workspace prototype that detects and protects sensitive information before model calls, with a CLI and local agent skills. Detection is heuristic and can miss data.',
@@ -131,7 +145,7 @@ function getAgentResponse(question) {
   }
   if (/\b(projects?|work(?:s|ing)?|repos?|github|verifii|pqc|aianddevops)\b/.test(query)) {
     return {
-      text: 'Featured projects include Veil (a local-first AI privacy workspace), Agentic Risk Studio, AI and DevOps, the PQC + PCI-DSS Compliance Lab, and Verifii.',
+      text: 'Featured projects include GRC Skills Suite, Veil (a local-first AI privacy workspace), Agentic Risk Studio, AI and DevOps, the PQC + PCI-DSS Compliance Lab, and Verifii.',
       link: { label: 'Browse all projects', href: '#work' },
     }
   }
@@ -553,6 +567,25 @@ function App() {
 
       <section className="section-wrap section-block" id="work">
         <SectionHeading eyebrow="SELECTED WORK" title="Turning governance into practice." note="Public projects exploring AI governance, security, compliance, and the engineering behind them." />
+        <article className="project-spotlight">
+          <div className="spotlight-copy">
+            <p className="eyebrow">PROJECT SPOTLIGHT · GRC & AI GOVERNANCE</p>
+            <h3>{grcSkillsProject.title}</h3>
+            <p className="spotlight-lede">Put governance knowledge to work with AI agents.</p>
+            <p>{grcSkillsProject.description} Explore framework-focused instructions, reference materials, and downloadable skills for compatible agents.</p>
+            <p className="spotlight-note">Skills assist governance work; they do not establish compliance, provide legal advice, or replace an audit. Verify outputs against authoritative sources with a qualified reviewer.</p>
+            <div className="hero-actions">
+              <a className="button button-primary" href={GRC_SKILLS_URL} target="_blank" rel="noreferrer">Explore the catalogue <Icon name="arrow" /></a>
+              <a className="button button-quiet" href={`https://github.com/${USERNAME}/${grcSkillsProject.repo}`} target="_blank" rel="noreferrer"><Icon name="github" /> View source <Icon name="arrow" /></a>
+            </div>
+          </div>
+          <div className="spotlight-details">
+            <p className="eyebrow">EXPLORE THE SUITE</p>
+            <div><span className="mono">01</span><p><b>Browse frameworks</b><br />Find skills spanning security, privacy, risk, and responsible AI.</p></div>
+            <div><span className="mono">02</span><p><b>Use with AI agents</b><br />Explore instructions and reference materials for compatible tools.</p></div>
+            <div><span className="mono">03</span><p><b>Review with context</b><br />Use source links and qualified review to check outputs.</p></div>
+          </div>
+        </article>
         <article className="project-spotlight">
           <div className="spotlight-copy">
             <p className="eyebrow">PROJECT SPOTLIGHT · AI PRIVACY</p>
