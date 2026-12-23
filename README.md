@@ -10,6 +10,7 @@ A responsive personal portfolio built with React and Vite. The repositories sect
 - GRC Skills Suite spotlight linking to its agent skills catalogue and source
 - Veil spotlight highlighting its local-first AI privacy tools
 - Agentic Risk Studio spotlight linking to the live calculator and source
+- ISO 42001 MCP star project linking to its website and source
 - Live public GitHub repository list
 - Interactive project graph (a kumokg-style explorer) that connects repositories through shared focus areas and languages, with force, radial and cluster layouts, search, and a provenance panel showing the exact quote behind every connection
 - Repository search and programming-language filter
@@ -67,6 +68,7 @@ This is a user-site repository, so `vite.config.js` uses `base: '/'`. If you ins
 
 - **Bio and skills:** Update the About section and `skills` array in `src/App.jsx` to keep the profile current.
 - **Featured projects:** Edit the `featuredAreas` array in `src/App.jsx`; the current cards link to public repositories on the `mihirhbhatt` GitHub profile.
+- **Star projects:** Edit the `starProjects` array in `src/App.jsx`; add a `website` URL to include a website link on a card.
 - **Project spotlights:** Update `grcSkillsProject`, `GRC_SKILLS_URL`, `veilProject`, `spotlightProject`, and `CALCULATOR_URL` in `src/App.jsx` to change the highlighted projects and their links.
 - **Repository list:** `USERNAME` is `mihirhbhatt`. Public repositories are requested directly from GitHub; no access token is needed for this endpoint. GitHub can rate-limit unauthenticated requests, so the page includes an error state and a direct profile link.
 - **Ask Agent:** The chat widget answers common questions from the portfolio content using local rules in `src/App.jsx`; it does not send visitor questions to an AI service.

@@ -191,8 +191,8 @@ body{background:var(--bg)}
 .hero-visual{position:absolute;z-index:0;top:96px;left:50%;transform:translateX(-50%);width:min(100%,1100px);height:calc(100% - 160px);display:grid;place-items:center;pointer-events:none}
 .visual-grid{inset:0;background-image:linear-gradient(rgba(140,228,203,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(140,228,203,.045) 1px,transparent 1px);background-size:38px 38px;mask-image:radial-gradient(ellipse,black 10%,transparent 72%)}
 .orbit{border-color:rgba(140,228,203,.28)}
-.orbit-a{width:min(620px,75vw);height:260px;transform:rotate(-25deg)}
-.orbit-b{width:390px;height:470px;transform:rotate(38deg);border-color:rgba(140,228,203,.2)}
+.orbit-a{width:min(500px,60vw);height:210px;transform:rotate(-25deg)}
+.orbit-b{width:315px;height:380px;transform:rotate(38deg);border-color:rgba(140,228,203,.2)}
 .hero-planet{width:clamp(260px,35vw,410px);aspect-ratio:1;border:1px solid rgba(140,228,203,.48);border-radius:50%;position:relative;overflow:hidden;background:radial-gradient(circle at 34% 28%,#2b6758 0,#17473e 24%,#0d2823 62%,#09110f 100%);box-shadow:0 0 45px rgba(58,187,154,.16),0 0 120px rgba(34,139,112,.12),inset -28px -24px 58px rgba(0,0,0,.62),inset 12px 8px 30px rgba(140,228,203,.12);animation:planet-breathe 8s ease-in-out infinite}
 .hero-planet::before,.hero-planet::after{content:"";position:absolute;inset:0;border-radius:50%}
 .hero-planet::before{background:repeating-linear-gradient(90deg,transparent 0 23px,rgba(140,228,203,.12) 24px,transparent 25px);transform:rotate(-18deg) scale(1.2);animation:planet-lines 32s linear infinite}
@@ -237,7 +237,7 @@ html[data-theme="light"] .button-primary:hover{background:#187b65}
   .hero-title{top:auto;margin-top:clamp(24px,5vh,44px)}
   .hero-title h1{font-size:clamp(92px,18vw,185px)}
   .hero-visual{top:96px;height:calc(100% - 160px)}
-  .orbit-b{height:400px;width:320px}
+  .orbit-b{height:320px;width:256px}
 }
 @media(max-width:680px){
   .hero.section-wrap,.site-header{width:calc(100% - 36px)}
@@ -332,7 +332,7 @@ body{background:var(--bg);color:inherit}
 .visual-grid{background-image:linear-gradient(rgba(41,41,244,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(41,41,244,.06) 1px,transparent 1px)}
 .orbit,.orbit-b{border-color:rgba(41,41,244,.2)}
 .hero-planet{
-  width:clamp(260px,34vw,440px);
+  width:clamp(210px,28vw,360px);
   border-color:rgba(41,41,244,.35);
   background:radial-gradient(circle at 34% 28%,#a7a9ff 0,#7779e8 28%,#4648b7 64%,#252761 100%);
   box-shadow:0 0 45px rgba(41,41,244,.13),0 0 120px rgba(41,41,244,.1),inset -28px -24px 58px rgba(0,0,0,.32),inset 12px 8px 30px rgba(255,255,255,.16);
@@ -348,7 +348,7 @@ body{background:var(--bg);color:inherit}
 }
 .hero-title h1{
   max-width:100%;
-  font-size:clamp(76px,17vw,224px);
+  font-size:clamp(48px,9vw,112px);
   line-height:.78;
   letter-spacing:-.105em;
   color:var(--accent);
@@ -447,7 +447,7 @@ html[data-theme="light"] .topic-list span,html[data-theme="light"] .skill-tags s
   .site-header{height:72px}
   .hero.section-wrap{min-height:max(700px,calc(100svh - 72px))}
   .hero-visual{right:0;width:58%;opacity:.48}
-  .hero-title h1{font-size:clamp(84px,16vw,176px)}
+  .hero-title h1{font-size:clamp(48px,9vw,96px)}
   .hero-copy{max-width:560px}
   .about-grid{gap:48px}
   .section-heading{align-items:flex-start;flex-direction:column;gap:16px}
@@ -459,7 +459,7 @@ html[data-theme="light"] .topic-list span,html[data-theme="light"] .skill-tags s
   .hero.section-wrap{min-height:max(680px,calc(100svh - 64px));padding-top:12px}
   .hero-meta{min-height:42px;font-size:8px}
   .hero-title{margin-top:30px}
-  .hero-title h1{font-size:clamp(64px,18vw,126px)}
+  .hero-title h1{font-size:clamp(42px,11vw,72px)}
   .hero-copy{max-width:100%;margin-top:30px;padding:0 4px}
   .hero-copy .availability{font-size:8px;letter-spacing:.08em}
   .hero-lede{max-width:100%;font-size:14px;line-height:1.7}
@@ -469,9 +469,9 @@ html[data-theme="light"] .topic-list span,html[data-theme="light"] .skill-tags s
   .focus-tags{gap:5px}
   .focus-tags span{padding:4px 6px}
   .hero-visual{top:100px;right:-12%;width:92%;height:calc(100% - 140px);opacity:.28}
-  .hero-planet{width:clamp(220px,70vw,300px)}
-  .orbit-a{width:95vw;height:190px}
-  .orbit-b{width:260px;height:340px}
+  .hero-planet{width:clamp(180px,56vw,240px)}
+  .orbit-a{width:76vw;height:152px}
+  .orbit-b{width:208px;height:272px}
   .hero::after{bottom:34px}
   .hero-scroll{bottom:0;font-size:8px}
   .strip-inner{grid-template-columns:1fr;gap:8px;padding:24px 0}
