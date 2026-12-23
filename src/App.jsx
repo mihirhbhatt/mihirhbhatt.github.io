@@ -54,6 +54,7 @@ const featuredAreas = [
 ]
 
 const starProjects = [
+  { title: 'Quantum Security Risk & Compliance', tag: 'POST-QUANTUM · GRC', repo: 'quantum-security-risk-compliance', description: 'Hands-on labs and templates for quantum security risk, post-quantum migration, governance, and compliance readiness.', tech: ['Python', 'Post-quantum', 'GRC'] },
   { title: 'AI Governance', tag: 'AI GOVERNANCE', repo: 'AiGovernance', description: 'Practical approaches to AI governance, risk, and responsible AI.', tech: ['Python', 'AI governance', 'AI risk'] },
   { title: 'GRC Engineering Lab', tag: 'GRC · ENGINEERING', repo: 'GRC-ENG-LAB', description: 'A hands-on lab for GRC engineering: making governance, risk, and compliance work repeatable and automated.', tech: ['TypeScript', 'GRC', 'Automation'] },
   { title: 'AI Security Projects', tag: 'AI SECURITY', repo: 'Ai-Security-Projects', description: 'A collection of projects exploring how to secure AI systems and workflows.', tech: ['Python', 'AI security'] },
