@@ -53,11 +53,12 @@ const featuredAreas = [
   },
 ]
 
+const isoProject = { title: 'ISO 42001 MCP', tag: 'AI GOVERNANCE · GRC', repo: 'iso42001-mcp', description: 'An MCP server for managing AI governance workflows using ISO/IEC 42001 and mappings to related laws and frameworks.', tech: ['TypeScript', 'AI governance', 'ISO 42001', 'MCP'], website: 'https://mihirhbhatt.github.io/iso42001-mcp/' }
+const grcLabProject = { title: 'GRC Engineering Lab', tag: 'GRC · ENGINEERING', repo: 'GRC-ENG-LAB', description: 'A hands-on lab for GRC engineering: making governance, risk, and compliance work repeatable and automated.', tech: ['TypeScript', 'GRC', 'Automation'] }
+
 const starProjects = [
-  { title: 'ISO 42001 MCP', tag: 'AI GOVERNANCE · GRC', repo: 'iso42001-mcp', description: 'An MCP server for managing AI governance workflows using ISO/IEC 42001 and mappings to related laws and frameworks.', tech: ['TypeScript', 'AI governance', 'ISO 42001', 'MCP'], website: 'https://mihirhbhatt.github.io/iso42001-mcp/' },
   { title: 'Quantum Security Risk & Compliance', tag: 'POST-QUANTUM · GRC', repo: 'quantum-security-risk-compliance', description: 'Hands-on labs and templates for quantum security risk, post-quantum migration, governance, and compliance readiness.', tech: ['Python', 'Post-quantum', 'GRC'] },
   { title: 'AI Governance', tag: 'AI GOVERNANCE', repo: 'AiGovernance', description: 'Practical approaches to AI governance, risk, and responsible AI.', tech: ['Python', 'AI governance', 'AI risk'] },
-  { title: 'GRC Engineering Lab', tag: 'GRC · ENGINEERING', repo: 'GRC-ENG-LAB', description: 'A hands-on lab for GRC engineering: making governance, risk, and compliance work repeatable and automated.', tech: ['TypeScript', 'GRC', 'Automation'] },
   { title: 'AI Security Projects', tag: 'AI SECURITY', repo: 'Ai-Security-Projects', description: 'A collection of projects exploring how to secure AI systems and workflows.', tech: ['Python', 'AI security'] },
   { title: 'LLM Jailbreak Lab', tag: 'AI SECURITY · RED TEAMING', repo: 'llm_jailbreak_lab', description: 'A lab for studying LLM jailbreak techniques and testing model defenses.', tech: ['Python', 'LLM security', 'Red teaming'] },
 ]
@@ -84,7 +85,7 @@ const grcSkillsProject = {
   tech: ['GRC', 'AI governance', 'Responsible AI'],
 }
 const GRC_SKILLS_URL = 'https://mihirhbhatt.github.io/grcskillssuite/'
-const graphStarProjects = [grcSkillsProject, veilProject, spotlightProject, ...starProjects]
+const graphStarProjects = [grcSkillsProject, veilProject, spotlightProject, isoProject, ...starProjects.slice(0, 2), grcLabProject, ...starProjects.slice(2)]
 
 const agentSuggestions = ['What does Mihir work on?', 'What about AI governance?', 'How can I get in touch?']
 
@@ -590,6 +591,21 @@ function App() {
         </article>
         <article className="project-spotlight">
           <div className="spotlight-copy">
+            <p className="eyebrow">PROJECT SPOTLIGHT · {isoProject.tag}</p>
+            <h3>{isoProject.title}</h3>
+            <p>{isoProject.description}</p>
+            <div className="hero-actions">
+              <a className="button button-primary" href={isoProject.website} target="_blank" rel="noreferrer">Visit website <Icon name="arrow" /></a>
+              <a className="button button-quiet" href={`https://github.com/${USERNAME}/${isoProject.repo}`} target="_blank" rel="noreferrer"><Icon name="github" /> View source <Icon name="arrow" /></a>
+            </div>
+          </div>
+          <div className="spotlight-details">
+            <p className="eyebrow">PROJECT FOCUS</p>
+            {isoProject.tech.map(tech => <div key={tech}><p><b>{tech}</b></p></div>)}
+          </div>
+        </article>
+        <article className="project-spotlight">
+          <div className="spotlight-copy">
             <p className="eyebrow">PROJECT SPOTLIGHT · AI PRIVACY</p>
             <h3>{veilProject.title}</h3>
             <p className="spotlight-lede">Protect sensitive information in AI workflows.</p>
@@ -623,6 +639,20 @@ function App() {
             <div><span className="mono">01</span><p><b>Explore risk factors</b><br />Consider agentic and industry-specific inputs.</p></div>
             <div><span className="mono">02</span><p><b>Compare scoring models</b><br />Switch between two assessment workflows.</p></div>
             <div><span className="mono">03</span><p><b>Export your results</b><br />Generate JSON, CSV, or a printable report.</p></div>
+          </div>
+        </article>
+        <article className="project-spotlight">
+          <div className="spotlight-copy">
+            <p className="eyebrow">PROJECT SPOTLIGHT · {grcLabProject.tag}</p>
+            <h3>{grcLabProject.title}</h3>
+            <p>{grcLabProject.description}</p>
+            <div className="hero-actions">
+              <a className="button button-primary" href={`https://github.com/${USERNAME}/${grcLabProject.repo}`} target="_blank" rel="noreferrer"><Icon name="github" /> Explore on GitHub <Icon name="arrow" /></a>
+            </div>
+          </div>
+          <div className="spotlight-details">
+            <p className="eyebrow">PROJECT FOCUS</p>
+            {grcLabProject.tech.map(tech => <div key={tech}><p><b>{tech}</b></p></div>)}
           </div>
         </article>
         <div className="star-grid">{starProjects.map(item => <article className="featured-card star-card" key={item.repo}><div className="featured-top"><span className="star-badge"><Icon name="star" /> Star project</span><span className="featured-symbol"><Icon name="shield" /></span></div><p className="eyebrow">{item.tag}</p><h3>{item.title}</h3><p className="featured-description">{item.description}</p><div className="topic-list">{item.tech.map(tech => <span key={tech}>{tech}</span>)}</div><a className="text-link" href={`https://github.com/${USERNAME}/${item.repo}`} target="_blank" rel="noreferrer">Explore on GitHub <Icon name="arrow" /></a>{item.website && <a className="text-link" href={item.website} target="_blank" rel="noreferrer">Visit website <Icon name="arrow" /></a>}</article>)}</div>

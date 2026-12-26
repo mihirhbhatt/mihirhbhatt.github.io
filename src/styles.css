@@ -387,6 +387,8 @@ body{background:var(--bg);color:inherit}
 .section-heading{align-items:flex-end;margin-bottom:48px}
 .section-heading h2{max-width:850px;font-size:clamp(36px,5vw,68px);line-height:1.02;letter-spacing:-.07em;font-weight:650}
 .section-note{max-width:300px;color:var(--muted);font-size:12px}
+#about{padding-bottom:48px}
+#work{padding-top:48px}
 .about-grid{gap:clamp(40px,8vw,120px)}
 .about-statement{color:var(--accent);font-size:clamp(28px,4vw,48px);line-height:1.18;letter-spacing:-.06em}
 .about-statement span{color:var(--accent2)}
@@ -396,6 +398,11 @@ body{background:var(--bg);color:inherit}
 .aside-number,.aside-number span{color:var(--muted)}
 .aside-number{color:var(--accent2)}
 .principle b{font-size:14px}
+@media(min-width:1100px){
+  .about-aside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+  .about-aside .aside-number{grid-column:1/-1}
+  .about-aside .principle{padding:16px 0}
+}
 .featured-grid,.repo-grid,.skills-grid{gap:14px}
 .featured-card,.repo-card,.skill-card,
 html[data-theme="light"] .featured-card,html[data-theme="light"] .repo-card,html[data-theme="light"] .skill-card{
