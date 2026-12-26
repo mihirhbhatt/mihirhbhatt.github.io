@@ -76,6 +76,7 @@ const veilProject = {
   repo: 'veil',
   description: 'A local-first AI workspace prototype that detects and protects sensitive information before model calls.',
   tech: ['Python', 'AI security', 'Privacy'],
+  website: 'https://mihirhbhatt.github.io/veil/',
 }
 const grcSkillsProject = {
   title: 'GRC Skills Suite',
@@ -612,7 +613,8 @@ function App() {
             <p>{veilProject.description} Explore privacy tools through a local chat interface, command line, and agent-ready skills.</p>
             <p className="spotlight-note">Veil is a prototype. Detection is heuristic and can miss sensitive data; review content before sending it to a model.</p>
             <div className="hero-actions">
-              <a className="button button-primary" href={`https://github.com/${USERNAME}/${veilProject.repo}`} target="_blank" rel="noreferrer"><Icon name="github" /> Explore Veil <Icon name="arrow" /></a>
+              <a className="button button-primary" href={veilProject.website} target="_blank" rel="noreferrer">Visit website <Icon name="arrow" /></a>
+              <a className="button button-quiet" href={`https://github.com/${USERNAME}/${veilProject.repo}`} target="_blank" rel="noreferrer"><Icon name="github" /> View source <Icon name="arrow" /></a>
             </div>
           </div>
           <div className="spotlight-details">
